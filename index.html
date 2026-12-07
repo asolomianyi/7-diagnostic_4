@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test. Holidays and Traditions – 7 клас</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root{
+    --red:#b3261e; --red-d:#8c1d17; --green:#1f6b4a; --green-l:#e6f3ec;
+    --gold:#e8b23a; --ink:#22252b; --muted:#6a6f78; --bg:#f7f3ec; --card:#ffffff;
+    --line:#e4ddd0; --bad:#c62828; --good:#2e7d32;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Nunito',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.5;
+    -webkit-user-select:none; user-select:none;
+    background-image:radial-gradient(circle at 10% 0%, #fde9d9 0, transparent 40%),
+                     radial-gradient(circle at 100% 100%, #e3f1e8 0, transparent 45%);
+    min-height:100vh;
+  }
+  input,select{-webkit-user-select:text;user-select:text}
+  .wrap{max-width:820px;margin:0 auto;padding:24px 16px 60px}
+  header.top{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .badge{background:var(--red);color:#fff;font-weight:800;border-radius:10px;padding:6px 12px;font-size:14px;letter-spacing:.5px}
+  .top h1{font-size:20px;margin:0;font-weight:800}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 6px 24px rgba(60,40,20,.06)}
+  .hero{text-align:center;padding:34px 26px}
+  .hero .emoji{font-size:46px;margin-bottom:6px}
+  .hero h2{font-size:30px;margin:6px 0 4px;color:var(--red-d);font-weight:800}
+  .hero .sub{color:var(--muted);font-size:17px;margin:0 0 20px}
+  .rules{text-align:left;background:var(--green-l);border-radius:14px;padding:16px 20px;margin:18px 0}
+  .rules li{margin:6px 0}
+  .tip{background:#fff7e3;border:1px solid #f3dfa9;border-radius:12px;padding:12px 16px;font-size:15px;text-align:left}
+  label.f{display:block;font-weight:700;margin:14px 0 6px}
+  input.t{width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font:inherit;font-size:17px;background:#fff}
+  input.t:focus{outline:none;border-color:var(--green)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:transform .08s, background .15s}
+  .btn:active{transform:scale(.98)}
+  .btn.p{background:var(--red);color:#fff}
+  .btn.p:hover{background:var(--red-d)}
+  .btn.s{background:#fff;color:var(--ink);border:2px solid var(--line)}
+  .btn.g{background:var(--green);color:#fff}
+  .btn[disabled]{opacity:.5;cursor:not-allowed}
+  .err{color:var(--bad);font-weight:700;margin-top:10px;min-height:22px}
+  .prog{display:flex;gap:6px;margin:0 0 16px}
+  .prog span{flex:1;height:8px;border-radius:6px;background:#e9e2d6}
+  .prog span.on{background:var(--gold)}
+  .prog span.cur{background:var(--red)}
+  .tasknum{color:var(--red);font-weight:800;text-transform:uppercase;font-size:13px;letter-spacing:1px}
+  .task h2{margin:4px 0 6px;font-size:24px}
+  .instr{color:var(--muted);margin:0 0 18px;font-weight:600}
+  .bank{display:flex;flex-wrap:wrap;gap:8px;border:2px dashed var(--gold);border-radius:14px;padding:12px;margin-bottom:18px;background:#fffbf0}
+  .bank span{background:#fff;border:1px solid #f0d99c;border-radius:20px;padding:4px 12px;font-weight:700}
+  .q{padding:14px 0;border-top:1px solid var(--line);font-size:17px}
+  .q:first-of-type{border-top:0}
+  .qn{display:inline-block;min-width:26px;font-weight:800;color:var(--green)}
+  select.s{font:inherit;font-size:16px;padding:6px 8px;border:2px solid var(--line);border-radius:10px;background:#fff;margin:2px 4px;max-width:100%}
+  select.s.filled{border-color:var(--green);background:var(--green-l)}
+  input.gap{font:inherit;font-size:16px;padding:5px 9px;border:0;border-bottom:2px solid var(--green);background:#f3faf6;border-radius:6px 6px 0 0;width:190px;max-width:100%;margin:2px 4px}
+  input.gap:focus{outline:none;background:#e3f3ea}
+  .hint{color:var(--muted);font-style:italic}
+  .opts{display:grid;gap:8px;margin-top:10px}
+  .opt{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff;font-size:16px}
+  .opt:hover{border-color:#cfc4b2}
+  .opt.sel{border-color:var(--green);background:var(--green-l)}
+  .opt b{color:var(--red);min-width:18px}
+  .answ{font-size:17px;font-weight:700;margin-bottom:2px}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .warn{background:#fdecea;border:1px solid #f5c2bd;color:#8c1d17;border-radius:12px;padding:12px 14px;margin-top:16px;font-weight:700}
+  .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
+  .sc{background:#faf7f1;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center}
+  .sc .n{font-size:13px;color:var(--muted);font-weight:700}
+  .sc .v{font-size:28px;font-weight:800;color:var(--green)}
+  .sc .c{font-size:13px;color:var(--muted)}
+  .final{background:var(--red);color:#fff;border-radius:16px;padding:18px;text-align:center;margin:10px 0 18px}
+  .final .v{font-size:46px;font-weight:800;line-height:1.1}
+  .review{font-size:13.5px;margin-top:14px}
+  .review h4{margin:16px 0 6px;font-size:15px;color:var(--red-d)}
+  .rv{padding:6px 0;border-bottom:1px dashed var(--line)}
+  .rv .ok{color:var(--good);font-weight:800}
+  .rv .no{color:var(--bad);font-weight:800}
+  .rv .ca{color:var(--good)}
+  .center{text-align:center}
+  .who{color:var(--muted);font-size:15px}
+  .hide{display:none!important}
+  @media (max-width:520px){
+    .card{padding:18px}
+    .hero h2{font-size:24px}
+    .task h2{font-size:20px}
+    .q{font-size:16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="badge">7 клас</div>
+    <h1>Test · Holidays and Traditions</h1>
+  </header>
+
+  <!-- WELCOME -->
+  <section id="scr-welcome" class="card hero">
+    <div class="emoji">🎄🎆🦃</div>
+    <h2>Holidays and Traditions</h2>
+    <p class="sub">Контрольна робота з англійської мови</p>
+    <p>Привіт! 👋 Сьогодні ти перевіриш, що пам'ятаєш про свята й традиції різних країн, дати англійською та пасивний стан (Present Simple Passive).</p>
+    <ul class="rules">
+      <li>📝 <b>5 завдань</b>, у кожному <b>10 питань</b>. Кожне завдання — на окремій сторінці.</li>
+      <li>⭐ Кожне завдання оцінюється з <b>11 балів</b>. Підсумкова оцінка — <b>середнє</b> за 5 завдань.</li>
+      <li>🔐 Вхід за ім'ям, прізвищем та <b>email</b>. Спроба лише <b>одна</b> на один email.</li>
+      <li>↔️ Між завданнями можна переходити кнопками «Назад» і «Далі», доки не натиснеш «Отримати результати».</li>
+      <li>📄 Наприкінці натисни <b>«Надіслати результат вчителю в Class»</b> — збережеться PDF. Завантаж його в завдання в Google Classroom.</li>
+    </ul>
+    <div class="tip">💡 Якщо PDF не зберігся — не хвилюйся. Відкрий тест знову <b>на цьому ж пристрої</b> і введи <b>той самий email</b>: ти одразу побачиш свої результати і зможеш завантажити PDF ще раз.</div>
+    <div style="margin-top:22px"><button class="btn p" onclick="show('reg')">Почати ➜</button></div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section id="scr-reg" class="card hide">
+    <h2 style="margin-top:0">Реєстрація</h2>
+    <label class="f" for="fn">Ім'я</label>
+    <input class="t" id="fn" autocomplete="given-name">
+    <label class="f" for="ln">Прізвище</label>
+    <input class="t" id="ln" autocomplete="family-name">
+    <label class="f" for="em">Email</label>
+    <input class="t" id="em" type="email" autocomplete="email" placeholder="name@gmail.com">
+    <div class="err" id="regErr"></div>
+    <div class="nav">
+      <button class="btn s" onclick="show('welcome')">← Назад</button>
+      <button class="btn p" onclick="register()">Увійти і почати тест</button>
+    </div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="scr-task" class="card task hide">
+    <div class="prog" id="prog"></div>
+    <div class="tasknum" id="tNum"></div>
+    <h2 id="tTitle"></h2>
+    <p class="instr" id="tInstr"></p>
+    <div id="tBody"></div>
+    <div id="tWarn"></div>
+    <div class="nav">
+      <button class="btn s" id="bPrev" onclick="go(-1)">← Назад</button>
+      <button class="btn p" id="bNext" onclick="go(1)">Далі →</button>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="scr-res" class="card hide">
+    <div id="resNote"></div>
+    <h2 style="margin:0 0 4px">Твої результати 🎉</h2>
+    <div class="who" id="resWho"></div>
+    <div class="scores" id="resScores"></div>
+    <div class="final"><div>Підсумкова оцінка</div><div class="v" id="resFinal"></div><div>з 11</div></div>
+    <div class="center">
+      <button class="btn g" onclick="makePDF()" id="pdfBtn">📄 Надіслати результат вчителю в Class</button>
+      <p class="who" style="margin-top:8px">Збережи PDF і завантаж його в завдання в Google Classroom.</p>
+    </div>
+    <div class="review" id="resReview"></div>
+  </section>
+</div>
+
+<script>
+/* ======================== TEST CONTENT ======================== */
+const TEST_ID = 'holidays7_v2';
+const TASKS = [
+  {
+    title:'Vocabulary',
+    instr:'Complete the sentences with the words from the box. There are 3 extra words.',
+    type:'bank',
+    bank:['receive','belong','midnight','coal','evergreen','smash','represents','settlers','common','blessings','fireplace','crackers','survive'],
+    items:[
+      {q:'In Syria, children ___ presents from the smallest camel.', a:'receive'},
+      {q:'In Scotland, the first visitor brings a piece of ___ for good luck.', a:'coal'},
+      {q:'In Spain, each of the 12 grapes ___ good luck for one month of the year.', a:'represents'},
+      {q:'In Denmark, people ___ plates on their neighbours’ doorstep.', a:'smash'},
+      {q:'A Christmas tree is an ___ tree – it is green all year round.', a:'evergreen'},
+      {q:'On Thanksgiving Day, families give thanks for the ___ they received during the year.', a:'blessings'},
+      {q:'In many cities, there are spectacular firework displays at ___ on New Year’s Eve.', a:'midnight'},
+      {q:'In 1620, a group of English ___ arrived in America on the ship called the Mayflower.', a:'settlers'},
+      {q:'In Britain, children hang their stockings near the ___ on Christmas Eve.', a:'fireplace'},
+      {q:'Christmas ___ make a loud bang when two people pull them.', a:'crackers'}
+    ]
+  },
+  {
+    title:'Traditions Around the World',
+    instr:'Read the sentences. In which country do people do this? Choose the country. There are 2 extra countries.',
+    type:'country',
+    options:['Australia','Bolivia','China','Colombia','Denmark','England','Poland','Scotland','Spain','Syria','the USA','Wales'],
+    items:[
+      {q:'People carry a suitcase around with them on 31 December.', a:'Colombia'},
+      {q:'Santa usually arrives by boat, and people celebrate Christmas on the beach.', a:'Australia'},
+      {q:'People paint their front door red because it is a lucky colour.', a:'China'},
+      {q:'Spiders and spider webs are common Christmas tree decorations.', a:'Poland'},
+      {q:'People eat 12 grapes at midnight on New Year’s Eve.', a:'Spain'},
+      {q:'A tall, dark-haired man with a piece of coal brings good luck.', a:'Scotland'},
+      {q:'People stand on chairs and jump off them together at midnight.', a:'Denmark'},
+      {q:'Children receive presents from the youngest camel of the Wise Men.', a:'Syria'},
+      {q:'People bring cocks to midnight mass on Christmas Eve.', a:'Bolivia'},
+      {q:'Morris dance is a very old traditional folk dance of this country.', a:'England'}
+    ]
+  },
+  {
+    title:'Talking About Dates',
+    instr:'How do we say these dates in English? Choose the correct answer.',
+    type:'mc',
+    items:[
+      {q:'25 Dec. 2017', o:['the twenty-five of December, two thousand and seventeen','the twenty-fifth of December, two thousand and seventeen','the twenty-fifth of December, twenty thousand and seventeen'], a:1},
+      {q:'1 Jan. 1995', o:['the first of January, nineteen ninety-five','the one of January, nineteen ninety-five','the first of January, one thousand ninety-five'], a:0},
+      {q:'3 Oct. 2002', o:['the three of October, two thousand and two','the third of October, twenty-two','the third of October, two thousand and two'], a:2},
+      {q:'22 Nov. 1963', o:['the twenty-second of November, nineteen sixty-three','the twenty-two of November, nineteen sixty-three','the twenty-second of November, nineteen thirty-six'], a:0},
+      {q:'31 Mar. 1848', o:['the thirty-one of March, eighteen forty-eight','the thirty-first of March, eighteen forty-eight','the thirty-first of March, eighty forty-eight'], a:1},
+      {q:'12 Feb. 2026', o:['the twelfth of February, two thousand and twenty-six','the twelveth of February, two thousand and twenty-six','the twelve of February, two thousand and twenty-six'], a:0},
+      {q:'9 Apr. 2013', o:['the nineth of April, two thousand and thirteen','the nine of April, two thousand and thirteen','the ninth of April, two thousand and thirteen'], a:2},
+      {q:'20 Jun. 1979', o:['the twenty of June, nineteen seventy-nine','the twentieth of June, nineteen seventy-nine','the twentieth of June, nineteen ninety-seven'], a:1},
+      {q:'5 Sep. 1011', o:['the fifth of September, ten eleven','the five of September, ten eleven','the fifth of September, one hundred and eleven'], a:0},
+      {q:'2 Aug. 2000', o:['the two of August, two thousand','the second of August, twenty hundred','the second of August, two thousand'], a:2}
+    ]
+  },
+  {
+    title:'Present Simple Passive',
+    instr:'Put the verbs in brackets into the Present Simple Passive. Type your answer.',
+    type:'text',
+    items:[
+      {q:'Hot-cross buns ___ (eat) at Easter.', a:['are eaten']},
+      {q:'In Ukraine, Christmas ___ (celebrate) on 25 December.', a:['is celebrated']},
+      {q:'Morris dance ___ (perform) in England, the USA and Australia.', a:['is performed']},
+      {q:'Christmas pudding ___ (make) with dried fruit.', a:['is made']},
+      {q:'In China, all the knives ___ (hide) on New Year’s Day.', a:['are hidden']},
+      {q:'The presents ___ (not / open) before Christmas morning.', a:['are not opened','aren\'t opened']},
+      {q:'Stockings ___ (hang) near the fireplace on Christmas Eve.', a:['are hung']},
+      {q:'In Scotland, ‘Auld Lang Syne’ ___ (sing) at midnight.', a:['is sung']},
+      {q:'Roast turkey ___ (serve) with cranberry sauce on Thanksgiving Day.', a:['is served']},
+      {q:'In Bolivia, cocks ___ (bring) to midnight mass.', a:['are brought']}
+    ]
+  },
+  {
+    title:'Questions in the Passive',
+    instr:'Read the answers. Choose the correct question for each answer.',
+    type:'mc',
+    items:[
+      {q:'– It is called Hogmanay.', o:['What is New Year’s Eve called in Scotland?','What New Year’s Eve is called in Scotland?','What does New Year’s Eve called in Scotland?','What is New Year’s Eve call in Scotland?'], a:0},
+      {q:'– On 26 December.', o:['When Boxing Day is celebrated?','When is Boxing Day celebrated?','When are Boxing Day celebrated?','When is Boxing Day celebrate?'], a:1},
+      {q:'– By Santa Claus.', o:['By whom are the presents brought?','Who are the presents brought?','By whom the presents are brought?','By whom are the presents bring?'], a:0},
+      {q:'– Of flour, eggs and milk.', o:['What are pancakes made?','What pancakes are made of?','What are pancakes made of?','What is pancakes made of?'], a:2},
+      {q:'– In the USA and Canada.', o:['Where is Thanksgiving celebrating?','Where does Thanksgiving celebrated?','Where Thanksgiving is celebrated?','Where is Thanksgiving celebrated?'], a:3},
+      {q:'– Because red is a lucky colour.', o:['Why do front doors painted red in China?','Why are front doors painted red in China?','Why front doors are painted red in China?','Why are front doors paint red in China?'], a:1},
+      {q:'– With candles and parades.', o:['How St Lucia is honoured?','How does St Lucia honoured?','How is St Lucia honoured?','How is St Lucia honour?'], a:2},
+      {q:'– Near the fireplace.', o:['Where the stockings are hung?','Where are the stockings hang?','Where do the stockings hung?','Where are the stockings hung?'], a:3},
+      {q:'– Turkey, cranberry sauce and pumpkin pie.', o:['What is eaten on Thanksgiving Day?','What eaten on Thanksgiving Day?','What does eaten on Thanksgiving Day?','What is eat on Thanksgiving Day?'], a:0},
+      {q:'– The red and gold ones.', o:['Which decorations is used?','Which decorations are used?','Which decorations used are?','Which are decorations used?'], a:1}
+    ]
+  }
+];
+const LETTERS = ['A','B','C','D','E'];
+
+/* ======================== STATE ======================== */
+let S = null;   // {fn, ln, email, answers:[[]...], done:false, finishedAt}
+let cur = 0;
+let warnArmed = false;
+
+function key(email){ return TEST_ID + ':' + email.trim().toLowerCase(); }
+function save(){ try{ localStorage.setItem(key(S.email), JSON.stringify(S)); }catch(e){} }
+function load(email){ try{ const r = localStorage.getItem(key(email)); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+
+function show(name){
+  ['welcome','reg','task','res'].forEach(n => document.getElementById('scr-'+n).classList.toggle('hide', n!==name));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function norm(s){ return String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ').trim(); }
+
+/* ======================== REGISTRATION ======================== */
+function register(){
+  const fn = document.getElementById('fn').value.trim();
+  const ln = document.getElementById('ln').value.trim();
+  const em = document.getElementById('em').value.trim();
+  const err = document.getElementById('regErr');
+  if(!fn || !ln){ err.textContent = 'Введи, будь ласка, ім\'я та прізвище.'; return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){ err.textContent = 'Перевір email — схоже, він записаний з помилкою.'; return; }
+  err.textContent = '';
+  const old = load(em);
+  if(old && old.done){ S = old; showResults(true); return; }
+  if(old){ S = old; S.fn = fn; S.ln = ln; }
+  else { S = {fn, ln, email:em, answers:TASKS.map(t => t.items.map(()=>null)), done:false}; }
+  save();
+  cur = 0; renderTask(); show('task');
+}
+
+/* ======================== TASK RENDER ======================== */
+function renderTask(){
+  warnArmed = false;
+  document.getElementById('tWarn').innerHTML = '';
+  const t = TASKS[cur];
+  document.getElementById('prog').innerHTML = TASKS.map((_,i)=>`<span class="${i<cur?'on':(i===cur?'cur':'')}"></span>`).join('');
+  document.getElementById('tNum').textContent = `Task ${cur+1} of ${TASKS.length}`;
+  document.getElementById('tTitle').textContent = `Task ${cur+1}. ${t.title}`;
+  document.getElementById('tInstr').textContent = t.instr;
+  const A = S.answers[cur];
+  let h = '';
+  if(t.type==='bank') h += `<div class="bank">${t.bank.map(w=>`<span>${esc(w)}</span>`).join('')}</div>`;
+  t.items.forEach((it,i)=>{
+    h += `<div class="q"><span class="qn">${i+1}.</span> `;
+    if(t.type==='bank'){
+      const [a,b] = it.q.split('___');
+      h += esc(a) + selectHTML(t.bank, A[i], i) + esc(b);
+    } else if(t.type==='country'){
+      h += esc(it.q) + `<div style="margin-top:6px"><span class="hint">Country:</span> ${selectHTML(t.options, A[i], i)}</div>`;
+    } else if(t.type==='text'){
+      const [a,b] = it.q.split('___');
+      h += esc(a) + `<input class="gap" data-i="${i}" value="${esc(A[i]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="setAns(${i}, this.value)">` + esc(b);
+    } else if(t.type==='mc'){
+      h += `<span class="answ">${esc(it.q)}</span><div class="opts">` +
+        it.o.map((o,k)=>`<div class="opt ${A[i]===k?'sel':''}" onclick="pick(${i},${k},this)"><b>${LETTERS[k]}</b><span>${esc(o)}</span></div>`).join('') + `</div>`;
+    }
+    h += `</div>`;
+  });
+  document.getElementById('tBody').innerHTML = h;
+  document.getElementById('bPrev').style.visibility = cur===0 ? 'hidden' : 'visible';
+  const last = cur===TASKS.length-1;
+  const bn = document.getElementById('bNext');
+  bn.textContent = last ? 'Отримати результати ✓' : 'Далі →';
+  bn.className = last ? 'btn g' : 'btn p';
+}
+function selectHTML(opts, val, i){
+  return `<select class="s ${val?'filled':''}" onchange="setAns(${i}, this.value); this.classList.toggle('filled', !!this.value)">
+    <option value="">— choose —</option>${opts.map(o=>`<option ${val===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`;
+}
+function setAns(i, v){ S.answers[cur][i] = v===''?null:v; save(); }
+function pick(i,k,el){
+  S.answers[cur][i] = k; save();
+  el.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function go(d){
+  if(d<0){ cur--; renderTask(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  const last = cur===TASKS.length-1;
+  if(!last){ cur++; renderTask(); window.scrollTo({top:0,behavior:'smooth'}); return; }
+  // finishing: check unanswered in all tasks
+  const empty = [];
+  S.answers.forEach((arr,t)=>arr.forEach((v,i)=>{ if(v===null || v==='' ) empty.push(`${t+1}.${i+1}`); }));
+  if(empty.length && !warnArmed){
+    warnArmed = true;
+    document.getElementById('tWarn').innerHTML = `<div class="warn">⚠️ Ти ще не відповів(-ла) на ${empty.length} пит. (завдання.питання: ${empty.join(', ')}). Можеш повернутися назад. Якщо все одно хочеш завершити — натисни «Отримати результати» ще раз.</div>`;
+    return;
+  }
+  if(!empty.length && !warnArmed){
+    warnArmed = true;
+    document.getElementById('tWarn').innerHTML = `<div class="warn" style="background:#eef7f1;border-color:#bfe0cb;color:#1f6b4a">Ти відповів(-ла) на всі питання. Після завершення змінити відповіді вже не можна. Натисни «Отримати результати» ще раз, щоб завершити.</div>`;
+    return;
+  }
+  S.done = true; S.finishedAt = new Date().toISOString(); save();
+  showResults(false);
+}
+
+/* ======================== GRADING ======================== */
+function isCorrect(t,i,v){
+  const T = TASKS[t], it = T.items[i];
+  if(v===null || v===undefined || v==='') return false;
+  if(T.type==='mc') return v===it.a;
+  if(T.type==='text') return it.a.some(x => norm(x)===norm(v));
+  return v===it.a;
+}
+function round11(x){ return Math.floor(x + 0.5 + 1e-9); }
+function grade(){
+  const per = TASKS.map((T,t)=>{
+    const c = T.items.reduce((s,_,i)=>s + (isCorrect(t,i,S.answers[t][i])?1:0), 0);
+    return {c, n:T.items.length, score: round11(c / T.items.length * 11)};
+  });
+  const avg = per.reduce((s,p)=>s+p.score,0)/per.length;
+  return {per, final: round11(avg)};
+}
+function shownAns(t,i,v){
+  const T = TASKS[t];
+  if(v===null || v===undefined || v==='') return '— (no answer)';
+  if(T.type==='mc') return LETTERS[v] + ') ' + T.items[i].o[v];
+  return v;
+}
+function correctAns(t,i){
+  const T = TASKS[t], it = T.items[i];
+  if(T.type==='mc') return LETTERS[it.a] + ') ' + it.o[it.a];
+  if(T.type==='text') return it.a.join(' / ');
+  return it.a;
+}
+function qText(t,i){
+  const T = TASKS[t], it = T.items[i];
+  if(T.type==='mc' && t===2) return it.q;
+  return it.q;
+}
+
+/* ======================== RESULTS ======================== */
+function showResults(returning){
+  const g = grade();
+  document.getElementById('resNote').innerHTML = returning
+    ? `<div class="tip" style="margin-bottom:14px">Ти вже пройшов(-ла) цей тест з цим email. Ось твої результати — можеш ще раз завантажити PDF.</div>` : '';
+  document.getElementById('resWho').textContent = `${S.fn} ${S.ln} · ${S.email}`;
+  document.getElementById('resScores').innerHTML = g.per.map((p,t)=>
+    `<div class="sc"><div class="n">Task ${t+1}</div><div class="v">${p.score}</div><div class="c">${p.c} з ${p.n} правильно</div></div>`).join('');
+  document.getElementById('resFinal').textContent = g.final;
+  let r = '<h3 style="margin:24px 0 4px;font-size:17px">Твої відповіді</h3>';
+  TASKS.forEach((T,t)=>{
+    r += `<h4>Task ${t+1}. ${esc(T.title)}</h4>`;
+    T.items.forEach((it,i)=>{
+      const v = S.answers[t][i], ok = isCorrect(t,i,v);
+      r += `<div class="rv">${i+1}. ${esc(qText(t,i))}<br>
+        <span class="${ok?'ok':'no'}">${ok?'✓':'✗'}</span> Твоя відповідь: <b>${esc(shownAns(t,i,v))}</b>
+        ${ok?'':` · <span class="ca">Правильно: <b>${esc(correctAns(t,i))}</b></span>`}</div>`;
+    });
+  });
+  document.getElementById('resReview').innerHTML = r;
+  show('res');
+}
+
+/* ======================== PDF ======================== */
+function reportHTML(){
+  const g = grade();
+  const d = S.finishedAt ? new Date(S.finishedAt) : new Date();
+  const ds = d.toLocaleString('uk-UA');
+  let h = `<div style="font-family:Arial,Helvetica,sans-serif;color:#222;padding:24px;font-size:12px;line-height:1.45;width:720px">
+    <div style="font-size:20px;font-weight:bold;color:#8c1d17">Test. Holidays and Traditions — 7 клас</div>
+    <div style="margin:6px 0 14px">Учень/учениця: <b>${esc(S.fn)} ${esc(S.ln)}</b><br>Email: ${esc(S.email)}<br>Дата: ${esc(ds)}</div>
+    <table style="border-collapse:collapse;width:100%;margin-bottom:12px">
+      <tr>${g.per.map((_,t)=>`<th style="border:1px solid #ccc;padding:6px;background:#f3efe7">Task ${t+1}</th>`).join('')}<th style="border:1px solid #ccc;padding:6px;background:#b3261e;color:#fff">Оцінка</th></tr>
+      <tr>${g.per.map(p=>`<td style="border:1px solid #ccc;padding:6px;text-align:center"><b>${p.score}</b>/11<br><span style="color:#777">${p.c}/${p.n}</span></td>`).join('')}
+      <td style="border:1px solid #ccc;padding:6px;text-align:center;font-size:20px;font-weight:bold;color:#b3261e">${g.final}/11</td></tr>
+    </table>`;
+  TASKS.forEach((T,t)=>{
+    h += `<div style="font-weight:bold;margin:12px 0 4px;color:#8c1d17;page-break-after:avoid">Task ${t+1}. ${esc(T.title)}</div>`;
+    T.items.forEach((it,i)=>{
+      const v = S.answers[t][i], ok = isCorrect(t,i,v);
+      h += `<div style="padding:3px 0;border-bottom:1px dashed #ddd;page-break-inside:avoid">${i+1}. ${esc(qText(t,i))}<br>
+        <span style="color:${ok?'#2e7d32':'#c62828'};font-weight:bold">${ok?'✓':'✗'}</span> ${esc(shownAns(t,i,v))}
+        ${ok?'':` <span style="color:#2e7d32">(правильно: ${esc(correctAns(t,i))})</span>`}</div>`;
+    });
+  });
+  h += `</div>`;
+  return h;
+}
+function makePDF(){
+  const name = `Holidays_test_7_${S.ln}_${S.fn}.pdf`.replace(/\s+/g,'_');
+  const btn = document.getElementById('pdfBtn');
+  if(typeof html2pdf === 'undefined'){
+    const w = window.open('', '_blank');
+    if(w){ w.document.write(`<html><head><meta charset="utf-8"><title>${esc(name)}</title></head><body>${reportHTML()}</body></html>`); w.document.close(); w.focus(); w.print(); }
+    return;
+  }
+  btn.disabled = true; btn.textContent = '⏳ Створюю PDF...';
+  html2pdf().set({
+    margin:[8,8,10,8], filename:name,
+    image:{type:'jpeg', quality:0.95},
+    html2canvas:{scale:2, useCORS:true},
+    jsPDF:{unit:'mm', format:'a4', orientation:'portrait'},
+    pagebreak:{mode:['css','legacy']}
+  }).from(reportHTML()).save().then(()=>{
+    btn.disabled = false; btn.textContent = '📄 Надіслати результат вчителю в Class';
+  }).catch(()=>{
+    btn.disabled = false; btn.textContent = '📄 Надіслати результат вчителю в Class';
+  });
+}
+
+/* ======================== ANTI-COPY ======================== */
+['copy','cut','contextmenu','dragstart'].forEach(ev =>
+  document.addEventListener(ev, e => { if(!(e.target.closest && e.target.closest('input'))) e.preventDefault(); }));
+document.addEventListener('paste', e => { if(e.target.classList && e.target.classList.contains('gap')) e.preventDefault(); });
+document.addEventListener('selectstart', e => { if(!(e.target.closest && e.target.closest('input,select'))) e.preventDefault(); });
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey||e.metaKey) && ['c','x','a','p','s','u'].includes(e.key.toLowerCase()) && !(e.target.closest && e.target.closest('input'))) e.preventDefault();
+});
+</script>
+</body>
+</html>
